@@ -130,6 +130,7 @@ __global__ void encodeBandsKernel(const std::uint16_t* pixels, BandSpec spec,
                                   std::uint32_t slot_words,
                                   std::uint32_t* slots, TileEntry* entries) {
     const int index = blockIdx.x * blockDim.x + threadIdx.x;
+    
     if (index < unit_count) {
         entries[index] = encodeBandTile(
             bandTile(spec, pixels, index % tiles, index / tiles),
@@ -143,6 +144,7 @@ __global__ void encodeUnitsKernel(const std::int16_t* pixels, RasterSpec spec,
                                   int unit_count, std::uint32_t slot_words,
                                   std::uint32_t* slots, TileEntry* entries) {
     const int index = blockIdx.x * blockDim.x + threadIdx.x;
+    
     if (index < unit_count) {
         entries[index] =
             encodeUnit(spec, pixels, index,
